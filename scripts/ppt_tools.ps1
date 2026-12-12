@@ -179,10 +179,11 @@ function FogCut($nm) {
 }
 
 # ---------------- 文字（都是原生文本框，之后可以直接改） ----------------
-function AddWord($text, [double]$x, [double]$y, [double]$size, $font, [int]$rgb, $nm) {
+function AddWord($text, [double]$x, [double]$y, [double]$size, $font, [int]$rgb, $nm, [string]$LatinFont = '') {
   $tb = $script:PT_slide.Shapes.AddTextbox(1, $x, $y, 520, $size * 1.5); $tb.Name = $nm; $tb.TextFrame2.WordWrap = 0
   $rng = $tb.TextFrame2.TextRange; $rng.Text = $text
   $rng.Font.NameFarEast = $font; $rng.Font.Name = $font; $rng.Font.Size = [single]$size; $rng.Font.Fill.ForeColor.RGB = $rgb
+  if ($LatinFont) { $rng.Font.NameAscii = $LatinFont; $rng.Font.NameFarEast = $font }
   $sh = $rng.Font.Shadow; $sh.Visible = -1; $sh.Blur = 9; $sh.OffsetX = 0; $sh.OffsetY = 1; $sh.ForeColor.RGB = 0; $sh.Transparency = 0.05
   [void]$script:PT_allTxt.Add($tb); return $tb
 }

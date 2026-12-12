@@ -26,7 +26,7 @@ It is a skill package for AI coding agents (Claude Code, or any agent that can r
 - **Taste and collaboration principles** distilled from many rounds of real rejections: what reads as high-end and what instantly looks cheap.
 - A **library of 50+ techniques** that were actually built. Each entry lists the film reference, what it is good for and how to build it. **The ones that were rejected are recorded too, along with the reasons.**
 - A **working pipeline**: generate a set of pixel-aligned base images → composite seamless loop GIFs in Python → assemble native animations through PowerPoint COM → export the slideshow to video and check contact sheets.
-- A **typography guide**: which look gives a deck away as AI-made, and for Chinese subjects how to find, compare and set brush, Fangsong and seal-script fonts in vertical columns with carved seals.
+- A [typography guide](references/typography.md) for choosing titles, numerals and captions, comparing them over a scene and checking them in PowerPoint. It covers science, engineering, portraiture and traditional Chinese art.
 - A [guide to explaining a changing quantity](references/visual-argument.md) with a stable reference, a recurring object, and a helper for packaging a rendered scene as a one-shot GIF in an editable deck. The [paper bridge example](examples/paper-bridge/) includes a five-slide PPTX and a playback preview.
 - A **pitfall list**. One example: an animated GIF in PowerPoint starts playing when the slide is entered, not when the GIF appears. Miss that and every narrative animation ends up out of sync.
 - Ready-to-use **Python / PowerShell helpers** and a complete end-to-end example.
@@ -109,7 +109,7 @@ The brief asked for "lots of different elements, not five slides propped up by a
 | An embedded video that has to be re-rendered for every text change | Loop GIFs plus native PowerPoint animation, with all text kept as editable text boxes |
 | Ship it once the script runs | Export the slideshow to video, build contact sheets, and check order, occlusion and text scene by scene |
 | The same trick on every slide | The library records rejected ideas and why, and no visual is repeated within a deck |
-| The default dark background, thin gold rule and wide-tracked serif | Type that comes from the subject: download brush and classical fonts, compare them on a specimen sheet, set them vertically with seals |
+| Titles, measurements and captions differ only in size or weight | Compare font combinations over the same frame with `scripts/specimen.py` and repeatable `--combo` options. Check the result in editable text boxes |
 
 ## Quick start
 
@@ -151,7 +151,7 @@ SKILL.md                  entry point: when to use, taste baseline, workflow, ha
 references/
   taste.md                taste & collaboration principles
   ideation.md             how to find images in the content, how to pitch directions, two worked examples
-  typography.md           type: the look that reads as AI-made; finding, comparing and setting Chinese fonts, seals
+  typography.md           font pairings, spacing, vertical type, seals and playback checks
   style-library.md        40+ techniques: openings & transitions, light, time, contrast, screens & documents,
                           Morph push-ins, charts & type, endings, and the rejected ones
   pipeline.md             generate → composite → real web UI inside a photographed screen → assemble → verify
@@ -165,7 +165,7 @@ scripts/
                           selective tint, watermark removal
   typo.py                 type drawn into images: manuscripts to layers, column cuts, carved seals, ruled columns, glyph checks
   fetch_images.py         real-source images: image search + bulk download + contact sheet, Wikimedia Commons originals
-  specimen.py             font specimen sheet with missing glyphs flagged
+  specimen.py             compare fonts or combinations and flag missing glyphs and overflow
   export_slides.py        whole-deck export & contact sheets, per-slide export with private shapes stripped, WebP clips
   capture_page.py         run a single-file HTML UI headless, click through steps, capture frames
   cap_show.py             capture a live slideshow in the background
@@ -180,7 +180,7 @@ examples/lighthouse/      a complete example, from prompt to finished slide
 - **Morph's COM `EntryEffect` is 3954** (3953 is Origami). Pairing is by shape name (`!!` prefix), and every other shape name must be unique across the deck, or same-named text will fly around during the transition.
 - **Video export auto-advances** and leaves each scene as soon as its last effect ends. `Hold` keeps each scene on screen long enough in the preview.
 - **One image plus one loop looks empty.** Give every scene at least two different kinds of motion.
-- **Type gives the AI look away too.** Dark background, thin gold rule, wide-tracked Source Han / Noto serif and a thin Arabic-numeral year read as a template. For Chinese subjects, download real calligraphy and classical fonts and compare them on a specimen sheet.
+- **Choose type for the subject.** Try the title first, then compare numbers, units and captions. Use `Kit.text(..., latin_font=...)` or `AddWord -LatinFont` to set Latin numerals separately from Chinese in one editable text box. Reopen the file and check thin strokes and decimal points on the brightest frame.
 - **Vertical CJK text boxes need orientation 4** (`msoTextOrientationVerticalFarEast`); orientation 5 runs columns left to right. Horizontal boxes with word wrap off collapse in width, and centring stops working.
 
 ## FAQ

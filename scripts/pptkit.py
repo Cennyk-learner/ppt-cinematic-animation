@@ -195,8 +195,9 @@ class Kit:
         return ln
 
     def text(self, txt, x, y, size, font=FONT_PRINT, color=(240, 232, 216), name=None, vertical=False,
-             w=None, h=None, spacing=0.0, line=1.0, align=1, shadow=0.35, bold=False):
+             w=None, h=None, spacing=0.0, line=1.0, align=1, shadow=0.35, bold=False, latin_font=None):
         """原生文本框。
+        latin_font 可单独指定西文与 ASCII 数字的字体家族，中文继续用 font。
         vertical=True：中文竖排，'\\n' 分列，列从右往左（方向 4 = msoTextOrientationVerticalFarEast；
         方向 5 的列是从左往右排的，中文读序会反）。
         横排一律开自动换行并给足宽度：关掉换行的文本框宽度会塌成十几磅，居中/右对齐全部失效。
@@ -217,6 +218,9 @@ class Kit:
         r.Text = txt.replace('\n', '\r')
         f = r.Font
         f.NameFarEast = font; f.Name = font
+        if latin_font:
+            f.NameAscii = latin_font
+            f.NameFarEast = font
         f.Size = float(size); f.Fill.ForeColor.RGB = rgb(color); f.Bold = -1 if bold else 0
         if spacing:
             f.Spacing = float(spacing)
