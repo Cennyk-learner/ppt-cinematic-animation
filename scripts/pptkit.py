@@ -57,17 +57,25 @@ class Kit:
         self.top = []
         self.live = []
         self.n = 0
+        self._preserve_timing = False
 
     # ---------------- 页 ----------------
-    def use(self, idx, bg=(8, 7, 6)):
-        """切到第 idx 页，清空，设纯色底（暗色底，平滑切换时不会露白）"""
+    def use(self, idx, bg=(8, 7, 6), *, preserve=False):
+        """切到第 idx 页。固定模板用 preserve=True 保留母版、背景、形状和时间线。
+
+        默认沿用整页重建方式，清空原形状、设置纯色底。保留模式忽略 bg，
+        调用过一次后 save 也会保留各页原有的换页设置。
+        """
         self.slide = self.pres.Slides.Item(idx)
         self.seq = self.slide.TimeLine.MainSequence
-        while self.slide.Shapes.Count:
-            self.slide.Shapes.Item(1).Delete()
-        self.slide.FollowMasterBackground = 0
-        self.slide.Background.Fill.Solid()
-        self.slide.Background.Fill.ForeColor.RGB = rgb(bg)
+        if preserve:
+            self._preserve_timing = True
+        else:
+            while self.slide.Shapes.Count:
+                self.slide.Shapes.Item(1).Delete()
+            self.slide.FollowMasterBackground = 0
+            self.slide.Background.Fill.Solid()
+            self.slide.Background.Fill.ForeColor.RGB = rgb(bg)
         self.off = 0.0; self.top = []; self.live = []
         return self.slide
 
@@ -265,8 +273,9 @@ class Kit:
     # ---------------- 输出 ----------------
     def save(self, dst):
         dst = os.path.abspath(dst)
-        for s in self.pres.Slides:
-            s.SlideShowTransition.AdvanceOnTime = 0; s.SlideShowTransition.AdvanceOnClick = -1
+        if not self._preserve_timing:
+            for s in self.pres.Slides:
+                s.SlideShowTransition.AdvanceOnTime = 0; s.SlideShowTransition.AdvanceOnClick = -1
         if os.path.exists(dst):
             os.remove(dst)      # 文件正被 PowerPoint 开着时会失败：换个名字存
         self.pres.SaveAs(dst)

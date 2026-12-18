@@ -19,13 +19,22 @@ English · [中文](README.md)
 
 ---
 
-Most AI slide tools stop at layout: pick a template, fill in text and images. This skill handles the next step, which is making a slide **play** like a film scene, with light and pacing.
+## Full cinematic motion by default
+
+Use the full range of motion techniques across a deck. Combine Three.js scenes, one-shot and looping GIFs, compositing, native paths and timing, animated diagrams and type, and Morph. Give each independent scene a distinct composition, background treatment and type layout. Match or exceed the bundled examples in both motion and still frames. Follow explicit requests for moderate or restrained animation. A ban on transitions still allows full motion within slides.
+
+Ask two questions before production, skipping anything already answered.
+
+1. May we generate or edit images with AI? Options include extensive use, local elements only, or none.
+2. Is the background fixed for all slides, selected slides, or none?
+
+When approved, create as many distinct scene assets as needed. In a fixed template, preserve the background and master and animate only the selected content areas. With image generation disabled, use existing material and procedural rendering. See the [production and playback guide](references/motion.md).
 
 It is a skill package for AI coding agents (Claude Code, or any agent that can read `SKILL.md`). Inside:
 
 - **Taste and collaboration principles** distilled from many rounds of real rejections: what reads as high-end and what instantly looks cheap.
 - A **library of 50+ techniques** that were actually built. Each entry lists the film reference, what it is good for and how to build it. **The ones that were rejected are recorded too, along with the reasons.**
-- A **working pipeline**: generate a set of pixel-aligned base images → composite seamless loop GIFs in Python → assemble native animations through PowerPoint COM → export the slideshow to video and check contact sheets.
+- A working pipeline covering [an exploded lens assembly in Three.js](examples/three-lens/scene.js), compositing, PowerPoint assembly, embedded media checks and playback review.
 - A [typography guide](references/typography.md) for choosing titles, numerals and captions, comparing them over a scene and checking them in PowerPoint. It covers science, engineering, portraiture and traditional Chinese art.
 - A [guide to explaining a changing quantity](references/visual-argument.md) with a stable reference, a recurring object, and a helper for packaging a rendered scene as a one-shot GIF in an editable deck. The [paper bridge example](examples/paper-bridge/) includes a five-slide PPTX and a playback preview.
 - A **pitfall list**. One example: an animated GIF in PowerPoint starts playing when the slide is entered, not when the GIF appears. Miss that and every narrative animation ends up out of sync.
@@ -105,7 +114,7 @@ The brief asked for "lots of different elements, not five slides propped up by a
 |---|---|
 | Fly-in, bounce and spin presets | Photo-real scenes, motivated light and native camera moves, each tied to a specific film reference |
 | Generated images that scream "AI": teal/orange grading, bloom, god rays | Prompts written as *"an ordinary news-agency photo"* with cinematic grading explicitly banned; night scenes made in two steps |
-| Every image generated separately, so nothing lines up | One run produces a whole set (plate → edits → segmentation mask), pixel-aligned for dissolves and local motion |
+| Misaligned states within one shot | Align plates, edits and masks within a shot. Change the composition for each independent scene |
 | An embedded video that has to be re-rendered for every text change | Loop GIFs plus native PowerPoint animation, with all text kept as editable text boxes |
 | Ship it once the script runs | Export the slideshow to video, build contact sheets, and check order, occlusion and text scene by scene |
 | The same trick on every slide | The library records rejected ideas and why, and no visual is repeated within a deck |
@@ -113,7 +122,7 @@ The brief asked for "lots of different elements, not five slides propped up by a
 
 ## Quick start
 
-**Requirements**: Windows + Microsoft PowerPoint (assembly goes through COM), Python 3.10+, ffmpeg. For base images you need an image tool that can edit images (the author uses Codex CLI's built-in image generation). Your own photos work too.
+**Requirements** include Windows, Microsoft PowerPoint for COM assembly, Python 3.10+ and ffmpeg. The bundled renderer uses local Three.js and Playwright Chromium. See the [setup and example](references/motion.md). Use an image generator only with permission.
 
 ```bash
 git clone https://github.com/Cennyk-learner/ppt-cinematic-animation ~/.claude/skills/ppt-cinematic-animation
@@ -142,13 +151,14 @@ Then just talk to your agent:
 
 > This background looks too AI-generated. Make it photo-real and keep all the animation.
 
-The skill asks clarifying questions first, proposes three or four distinct directions, and walks through every beat. After you confirm, it makes sample frames, builds the slide, then exports and verifies it.
+After confirming the scope, the skill tests a representative moving scene and verifies playback across the deck. You can request direct production or ask for creative directions first.
 
 ## What's inside
 
 ```
 SKILL.md                  entry point: when to use, taste baseline, workflow, hard constraints
 references/
+  motion.md               motion techniques, template preservation, Three.js setup and playback review
   taste.md                taste & collaboration principles
   ideation.md             how to find images in the content, how to pitch directions, two worked examples
   typography.md           font pairings, spacing, vertical type, seals and playback checks
@@ -158,6 +168,9 @@ references/
   pitfalls.md             PowerPoint, COM, Morph, image generation, compositing, fonts, sourcing & music, GIF size
 prompts/                  photo-real prompt template and examples
 scripts/
+  render_three.py         render a Three.js scene as PNG frames and a GIF with an optional backplate
+  review_frames.py        build a contact sheet or compare playback stills with a bundled reference
+  audit_motion.py         inspect linked animation assets, native effects and transitions in slide order
   render_tools.py         loop GIFs, alpha layers, lines, beams & light reveal, lit text, screen compositing
   ppt_tools.ps1           one-click-per-scene COM helpers: paths, push-in, zoom-out, fog cut, captions, export
   pptkit.py               the same helpers in Python for whole decks: vertical CJK text, seals, match-cut zoom-out, music, notes

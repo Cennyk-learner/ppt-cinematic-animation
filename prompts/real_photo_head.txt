@@ -1,7 +1,8 @@
 【用法】这是"新闻实拍质感"底图的提示词开头，后面接每张图的描述。把 <输出目录>、<地点> 换成这次的内容，
 把尖括号里"真实的杂物""普通的真实物件"换成这个题材里真实存在的东西。保留排除项那一句：去掉它，图会回到电影调色。
-每张图的描述以 [DAY] / [NIGHT of X] / [EDIT of X] / [DUSK] 开头，并写清版式（顶部 15% 留暗、底部 20% 留暗、
-主体在哪一侧、哪里留空）。例子见 real_photo_examples.md，完整跑通的一份见 examples/lighthouse/prompt_gen.txt。下面开始是正文。
+只有明确允许生成写实底图时才使用这份提示词。固定背景或仅允许局部作图时不要用它批量重做背景。
+每张图按分镜标注 [DAY] / [NIGHT of X] / [EDIT of X] / [DUSK]，独立设计视角、主体占比、纵深、光源与字群留白。
+锁定构图仅用于同一镜头的状态变化。例子见 real_photo_examples.md 和 examples/lighthouse/prompt_gen.txt。下面开始是正文。
 ------------------------------------------------------------------------------------------------------------------------
 
 Use your built-in image generation / image editing tool (not code, not a script) for every image below. Produce them ONE AFTER ANOTHER. Save each into the <输出目录>/ folder of the current directory with the exact file name given. All images 16:9 landscape, as large as the tool allows. Do NOT resize or post-process with scripts; just copy the generated files. No text, no labels, no watermark, no borders (blank sign plates are fine; a simple chart on a screen only where explicitly asked).
