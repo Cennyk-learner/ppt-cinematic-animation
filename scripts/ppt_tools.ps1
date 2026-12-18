@@ -229,8 +229,10 @@ function Finish() {
   foreach ($x in @($script:PT_allTxt)) { try { $x.ZOrder(0) } catch {} }
   foreach ($nm in $script:PT_keep) { try { $script:PT_slide.Shapes.Item($nm).ZOrder(0) } catch {} }
 }
-function Save-Deck([string]$dst) {
-  foreach ($s in $script:PT_pres.Slides) { $s.SlideShowTransition.AdvanceOnTime = 0; $s.SlideShowTransition.AdvanceOnClick = -1 }
+function Save-Deck([string]$dst, [switch]$PreserveTiming) {
+  if (-not $PreserveTiming) {
+    foreach ($s in $script:PT_pres.Slides) { $s.SlideShowTransition.AdvanceOnTime = 0; $s.SlideShowTransition.AdvanceOnClick = -1 }
+  }
   if (Test-Path $dst) { Remove-Item $dst }      # 文件正被 PowerPoint 开着时会失败：换个名字存
   $script:PT_pres.SaveAs($dst)
   "saved $(Split-Path $dst -Leaf)  slides=$($script:PT_pres.Slides.Count)  MB=$([math]::Round((Get-Item $dst).Length/1MB,1))"
